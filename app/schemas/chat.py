@@ -1,6 +1,7 @@
 """Request and response models for the chat endpoint."""
 
 import uuid
+from typing import Literal
 
 from pydantic import BaseModel, ConfigDict, Field
 
@@ -37,3 +38,10 @@ class ChatResponse(BaseModel):
     session_id: str
     answer: str
     sources: list[Source]
+
+
+class ChatMessage(BaseModel):
+    """One stored conversation turn."""
+
+    role: Literal["user", "assistant"]
+    content: str
