@@ -1,3 +1,4 @@
+import uuid
 from datetime import date, datetime, time
 
 from sqlalchemy import DateTime, String, func
@@ -11,7 +12,7 @@ class Booking(Base):
 
     __tablename__ = "bookings"
 
-    id: Mapped[int] = mapped_column(primary_key=True)
+    id: Mapped[uuid.UUID] = mapped_column(primary_key=True, default=uuid.uuid4)
     name: Mapped[str] = mapped_column(String(100))
     email: Mapped[str] = mapped_column(String(254))
     booking_date: Mapped[date]

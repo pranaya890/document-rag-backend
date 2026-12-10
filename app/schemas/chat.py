@@ -4,6 +4,7 @@ import uuid
 from typing import Literal
 
 from pydantic import BaseModel, ConfigDict, Field
+from app.schemas.booking import BookingInfo
 
 # Used inside the Redis key chat:{session_id}, so keep it to a safe charset.
 SESSION_ID_PATTERN = r"^[A-Za-z0-9_-]{1,64}$"
@@ -38,6 +39,7 @@ class ChatResponse(BaseModel):
     session_id: str
     answer: str
     sources: list[Source]
+    booking: BookingInfo | None = None
 
 
 class ChatMessage(BaseModel):
