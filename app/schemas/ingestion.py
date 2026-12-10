@@ -1,7 +1,7 @@
 import uuid
 from enum import Enum
-
-from pydantic import BaseModel
+from datetime import datetime
+from pydantic import BaseModel, ConfigDict
 
 
 class ChunkingStrategy(str, Enum):
@@ -19,3 +19,18 @@ class Chunk(BaseModel):
     chunk_index: int
     strategy: ChunkingStrategy
     text: str
+
+
+
+
+class DocumentResponse(BaseModel):
+    """Public metadata for an ingested document."""
+
+    model_config = ConfigDict(from_attributes=True)
+
+    id: uuid.UUID
+    filename: str
+    content_type: str
+    chunking_strategy: ChunkingStrategy
+    chunk_count: int
+    created_at: datetime

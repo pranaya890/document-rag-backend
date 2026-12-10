@@ -6,6 +6,7 @@ from fastapi import FastAPI
 import app.models.booking  # noqa: F401
 import app.models.document  # noqa: F401
 from app.api.health import router as health_router
+from app.api.ingestion import router as ingestion_router
 from app.database.postgres import Base, engine
 from app.database.qdrant import ensure_collection, get_qdrant
 
@@ -25,6 +26,7 @@ app = FastAPI(
     lifespan=lifespan,
 )
 app.include_router(health_router)
+app.include_router(ingestion_router)
 
 
 @app.get("/health", tags=["health"])
