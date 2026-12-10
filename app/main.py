@@ -5,6 +5,7 @@ from fastapi import FastAPI
 
 import app.models.booking  # noqa: F401
 import app.models.document  # noqa: F401
+from app.api.chat import router as chat_router
 from app.api.health import router as health_router
 from app.api.ingestion import router as ingestion_router
 from app.database.postgres import Base, engine
@@ -27,6 +28,7 @@ app = FastAPI(
 )
 app.include_router(health_router)
 app.include_router(ingestion_router)
+app.include_router(chat_router)
 
 
 @app.get("/health", tags=["health"])
