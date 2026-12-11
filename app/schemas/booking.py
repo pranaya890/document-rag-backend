@@ -1,4 +1,5 @@
 """Models for interview booking: collected fields, chat status, stored rows."""
+
 import uuid
 from datetime import date, datetime, time
 from enum import Enum
@@ -29,7 +30,7 @@ class BookingInfo(BaseModel):
 
     status: BookingStatus
     missing_fields: list[str] = []
-    booking_id: uuid.UUID | None = None  
+    booking_id: uuid.UUID | None = None
 
 
 class BookingResponse(BaseModel):

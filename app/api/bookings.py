@@ -1,4 +1,4 @@
-"""Booking endpoint: fetch a stored booking by its id."""
+"""Booking lookup endpoint."""
 
 import uuid
 from typing import Annotated
@@ -13,12 +13,12 @@ from app.schemas.booking import BookingResponse
 
 router = APIRouter(prefix="/api/v1/bookings", tags=["bookings"])
 
-DbSession = Annotated[Session, Depends(get_db)]
-
 
 @router.get("/{booking_id}", response_model=BookingResponse)
-def read_booking(booking_id: uuid.UUID, db: DbSession) -> Booking:
-    """Return one confirmed booking."""
+def get_booking_by_id(
+    booking_id: uuid.UUID, db: Annotated[Session, Depends(get_db)]
+) -> Booking:
+    """Return one confirmed booking or 404."""
     booking = get_booking(db, booking_id)
     if booking is None:
         raise HTTPException(status.HTTP_404_NOT_FOUND, "Booking not found.")

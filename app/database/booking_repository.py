@@ -15,13 +15,9 @@ def create_booking(
     booking_date: date,
     booking_time: time,
 ) -> Booking:
-    """Insert a booking row and commit; roll back and re-raise on failure."""
+    """Insert a confirmed booking and commit; roll back and re-raise on failure."""
     booking = Booking(
-        id=uuid.uuid4(),
-        name=name,
-        email=email,
-        booking_date=booking_date,
-        booking_time=booking_time,
+        name=name, email=email, booking_date=booking_date, booking_time=booking_time
     )
     db.add(booking)
     try:
