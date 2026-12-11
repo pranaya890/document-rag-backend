@@ -1,8 +1,7 @@
 import uuid
 
 import pytest
-import json
-from types import SimpleNamespace
+from tests.integration.fakes import FakeGemini
 
 @pytest.fixture
 def client():
@@ -69,36 +68,3 @@ def upload(client, qdrant, db):
             db.delete(row)
     db.commit()
 
-class FakeGemini:
-    """Stands in for the Gemini client: JSON mode is the booking extractor."""
-
-    def __init__(self) -> None:
-        self.extraction: dict = {}
-        self.prompts: list[str] = []
-        self.error: Exception | None = None
-        self.models = self
-
-    def generate_content(self, model, contents, config):
-        if self.error:
-            raise self.error
-        if config.response_mime_type == "application/json":
-            return SimpleNamespace(text=json.dumps(self.extraction))
-        self.prompts.append(contents)
-        return SimpleNamespace(text="Mocked answer")
-
-
-@pytest.fixture
-def gemini(monkeypatch) -> FakeGemini:
-    fake = FakeGemini()
-    for module in ("booking.extractor", "rag.generator"):
-        monkeypatch.setattr(f"app.services.{module}.get_genai_client", lambda: fake)
-    return fake
-
-
-@pytest.fixture
-def say(client):
-    def run(session_id: str, message: str):
-        return client.post(
-            "/api/v1/chat", json={"session_id": session_id, "message": message}
-        )
-    return run
