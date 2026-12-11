@@ -26,17 +26,17 @@ A FastAPI backend with two capabilities:
 ```mermaid
 flowchart LR
     subgraph Ingestion
-        U[Upload PDF/TXT] --> V[Validate] --> X[Extract text]
-        X --> C[Chunk: fixed or recursive] --> E[Embed]
-        E --> Q[(Qdrant)]
-        C --> M[(PostgreSQL: document metadata)]
+        U["Upload PDF or TXT"] --> V["Validate"] --> X["Extract text"]
+        X --> C["Chunk (fixed or recursive)"] --> E["Embed"]
+        E --> Q[("Qdrant")]
+        C --> M[("PostgreSQL: document metadata")]
     end
     subgraph Chat
-        Msg[POST /chat] --> R[(Redis: history + pending booking)]
-        Msg --> Ex[Gemini: booking extraction]
-        Ex -->|booking turn| B[Booking service] --> P[(PostgreSQL: bookings)]
-        Ex -->|question| Ret[Embed query + Qdrant search]
-        Ret --> Pr[Prompt builder] --> G[Gemini answer]
+        Msg["POST /chat"] --> R[("Redis: history and pending booking")]
+        Msg --> Ex["Gemini: booking extraction"]
+        Ex -->|"booking turn"| B["Booking service"] --> P[("PostgreSQL: bookings")]
+        Ex -->|"question"| Ret["Embed query and Qdrant search"]
+        Ret --> Pr["Prompt builder"] --> G["Gemini answer"]
     end
 ```
 
