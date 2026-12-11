@@ -1,7 +1,9 @@
 import uuid
 
 import pytest
+
 from tests.integration.fakes import FakeGemini
+
 
 @pytest.fixture
 def client():
@@ -68,3 +70,19 @@ def upload(client, qdrant, db):
             db.delete(row)
     db.commit()
 
+
+@pytest.fixture
+def gemini(monkeypatch) -> FakeGemini:
+    fake = FakeGemini()
+    for module in ("booking.extractor", "rag.generator"):
+        monkeypatch.setattr(f"app.services.{module}.get_genai_client", lambda: fake)
+    return fake
+
+
+@pytest.fixture
+def say(client):
+    def run(session_id: str, message: str):
+        return client.post(
+            "/api/v1/chat", json={"session_id": session_id, "message": message}
+        )
+    return run
